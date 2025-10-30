@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content})}">
+<head>
+    <title>Job Details</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div style="margin-bottom: 2rem;">
+        <a href="/applicant/jobs" style="color: #3b82f6; text-decoration: none;">← Back to Browse Jobs</a>
+    </div>
+    
+    <div th:if="${param.error}" class="alert alert-danger" th:text="${param.error}"></div>
+    
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
+            <div>
+                <h1 th:text="${job.title}"></h1>
+                <p style="color: #64748b; font-size: 1.25rem;"><strong th:text="${job.companyName}"></strong></p>
+            </div>
+            <div>
+                <a th:href="@{'/applicant/jobs/' + ${job.id} + '/apply'}" 
+                   class="btn btn-primary" 
+                   th:if="${!hasApplied}"
+                   style="font-size: 1.125rem; padding: 1rem 2rem;">
+                    Apply Now
+                </a>
+                <button class="btn btn-secondary" th:if="${hasApplied}" disabled>Already Applied</button>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem;">
+            <div>
+                <p><strong>Location:</strong> <span th:text="${job.location}"></span></p>
+                <p><strong>Job Type:</strong> <span th:text="${job.jobType}"></span></p>
+            </div>
+            <div>
+                <p><strong>Experience Level:</strong> <span th:text="${job.experienceLevel}"></span></p>
+                <p><strong>Salary:</strong> $<span th:text="${job.salary}"></span> per year</p>
+            </div>
+        </div>
+        
+        <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Job Description</h3>
+        <p th:text="${job.description}"></p>
+        
+        <h3 style="margin-top: 2rem; margin-bottom: 1rem;" th:if="${job.requirements}">Requirements</h3>
+        <p th:text="${job.requirements}"></p>
+        
+        <p style="margin-top: 2rem; color: #64748b;" th:if="${job.deadline}">
+            <strong>Application Deadline:</strong> <span th:text="${#temporals.format(job.deadline, 'dd-MM-yyyy HH:mm')}"></span>
+        </p>
+    </div>
+</div>
+</body>
+</html>

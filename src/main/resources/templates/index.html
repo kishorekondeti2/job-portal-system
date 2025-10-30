@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content})}">
+<head>
+    <title>Home - Job Portal</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div style="text-align: center; padding: 4rem 0;">
+        <h1 style="font-size: 3rem; margin-bottom: 1rem; color: #3b82f6;">Welcome to Job Portal</h1>
+        <p style="font-size: 1.25rem; color: #64748b; margin-bottom: 2rem;">
+            Connect employers with job seekers
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="/register" class="btn btn-primary">Get Started</a>
+            <a href="/login" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 4rem;">
+        <div class="card" style="text-align: center;">
+            <h3 style="color: #3b82f6; margin-bottom: 1rem;">For Employers</h3>
+            <p>Post job openings and find the best talent for your company</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <h3 style="color: #3b82f6; margin-bottom: 1rem;">For Job Seekers</h3>
+            <p>Browse thousands of jobs and apply with ease</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <h3 style="color: #3b82f6; margin-bottom: 1rem;">Easy Management</h3>
+            <p>Track applications and manage hiring process efficiently</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

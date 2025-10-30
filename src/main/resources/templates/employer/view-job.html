@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::content})}">
+<head>
+    <title>Job Details</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div style="margin-bottom: 2rem;">
+        <a href="/employer/dashboard" style="color: #3b82f6; text-decoration: none;">← Back to Dashboard</a>
+    </div>
+    
+    <div class="card">
+        <h1 th:text="${job.title}"></h1>
+        <p style="color: #64748b;"><strong th:text="${job.companyName}"></strong> | <span th:text="${job.location}"></span></p>
+        <p><strong>Type:</strong> <span th:text="${job.jobType}"></span> | <strong>Experience:</strong> <span th:text="${job.experienceLevel}"></span></p>
+        <p><strong>Salary:</strong> $<span th:text="${job.salary}"></span> per year</p>
+        
+        <h3 style="margin-top: 2rem;">Description</h3>
+        <p th:text="${job.description}"></p>
+        
+        <h3 style="margin-top: 2rem;" th:if="${job.requirements}">Requirements</h3>
+        <p th:text="${job.requirements}"></p>
+    </div>
+    
+    <h2 style="margin: 2rem 0;">Applications (<span th:text="${applications.size()}"></span>)</h2>
+    
+    <div th:if="${applications.empty}">
+        <div class="card" style="text-align: center; padding: 2rem;">
+            <p style="color: #64748b;">No applications yet</p>
+        </div>
+    </div>
+    
+    <div th:unless="${applications.empty}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Applicant</th>
+                    <th>Email</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="app : ${applications}">
+                    <td th:text="${app.applicant.fullName}"></td>
+                    <td th:text="${app.applicant.email}"></td>
+                    <td th:text="${#temporals.format(app.appliedDate, 'dd-MM-yyyy HH:mm')}"></td>
+                    <td>
+                        <span class="badge badge-warning" th:if="${app.status.name() == 'PENDING'}">Pending</span>
+                        <span class="badge badge-info" th:if="${app.status.name() == 'REVIEWED'}">Reviewed</span>
+                        <span class="badge badge-success" th:if="${app.status.name() == 'SHORTLISTED'}">Shortlisted</span>
+                        <span class="badge badge-danger" th:if="${app.status.name() == 'REJECTED'}">Rejected</span>
+                        <span class="badge badge-success" th:if="${app.status.name() == 'ACCEPTED'}">Accepted</span>
+                    </td>
+                    <td>
+                        <form th:action="@{'/employer/applications/' + ${app.id} + '/status'}" method="post" style="display: inline;">
+                            <select name="status" class="form-control" style="display: inline; width: auto;" onchange="this.form.submit()">
+                                <option value="PENDING" th:selected="${app.status.name() == 'PENDING'}">Pending</option>
+                                <option value="REVIEWED" th:selected="${app.status.name() == 'REVIEWED'}">Reviewed</option>
+                                <option value="SHORTLISTED" th:selected="${app.status.name() == 'SHORTLISTED'}">Shortlisted</option>
+                                <option value="REJECTED" th:selected="${app.status.name() == 'REJECTED'}">Rejected</option>
+                                <option value="ACCEPTED" th:selected="${app.status.name() == 'ACCEPTED'}">Accepted</option>
+                            </select>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
